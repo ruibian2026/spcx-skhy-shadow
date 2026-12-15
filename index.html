@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Track 2 · SPCX 与 SKHY 前瞻复盘</title><style>:root{
+  color-scheme:light;
+  --navy:#122d47;--deep:#0e243b;--teal:#006c60;--sea:#58d7bd;
+  --muted:#506679;--line:#d8e2e9;--light:#f2f6f8;--amber:#945100;
+  font:15px/1.6 "Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+  color:var(--navy);background:var(--light);font-variant-numeric:tabular-nums;
+}
+*{box-sizing:border-box}
+body{margin:0}
+.wrap{width:min(1380px,94%);margin:auto}
+header{color:white;background:var(--deep);padding:33px 0 27px;border-top:5px solid var(--sea)}
+.flex,.title{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.eyebrow,code,.num,em{font:600 .82rem/1.6 Consolas,"Courier New",monospace;font-style:normal}
+.eyebrow{letter-spacing:.13em;text-transform:uppercase}
+header .eyebrow{color:var(--sea)}
+h1,h2,h3,h4,p{margin:0}
+h1{font-size:clamp(1.65rem,3vw,2.6rem);line-height:1.35;margin:.25em 0 .2em;letter-spacing:.01em}
+h1 span{font-weight:400;color:#bed0e1;font-size:.76em}
+header p{color:#dceaf5}
+header .summary{display:flex;gap:32px}
+header .summary b{display:block;font-size:1.9rem;line-height:1.45;letter-spacing:.015em}
+header .summary span{color:#bccddd;font-size:.88rem}
+nav{background:white;border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:29px;overflow:auto}
+a{color:inherit}
+nav a{font-weight:600;text-decoration:none;white-space:nowrap;display:inline-block;padding:14px 0 11px;border-bottom:3px solid transparent}
+nav a:hover,nav a:focus{color:var(--teal);border-color:var(--teal)}
+main{padding:21px 0 34px}
+section{margin:30px 0;scroll-margin-top:8px}
+.title{margin:0 0 13px;align-items:baseline}
+h2{font-size:1.3rem;letter-spacing:.025em}
+h2 em{color:var(--teal);padding-right:10px;font-size:1rem}
+.title p,small,.note{color:var(--muted);font-size:.89rem}
+.banner{background:#fff5df;border-left:4px solid #d4870d;border-radius:4px;padding:15px 19px;color:#79470b}
+.banner b{font-size:1rem}
+.banner p{margin-top:3px;font-size:.92rem}
+.banner.ready{background:#e0f3ef;color:var(--teal);border-color:var(--teal)}
+.grid{display:grid;gap:15px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.card,.sheet,details{background:#fff;border:1px solid var(--line);border-radius:10px}
+.card{padding:16px 19px 15px;border-top:3px solid var(--accent)}
+.card.a{--accent:#23659d}.card.b{--accent:#007566}.card.c{--accent:#74569c}
+h3{font-size:1.04rem}.card h3{color:var(--accent)}
+code{color:var(--muted);letter-spacing:.025em;overflow-wrap:anywhere}
+.flag{display:inline-block;font-size:.8rem;font-weight:600;color:var(--teal);background:#e3f5f1;padding:3px 9px;border-radius:5px}
+.flag.check{color:var(--amber);background:#fff2da}
+.card .top{gap:7px;margin-bottom:13px}
+.bar{display:grid;grid-template-columns:48px 1fr 62px;gap:10px;align-items:center;font:600 .91rem/2 Consolas,monospace}
+.bar b{text-align:right}
+progress{width:100%;height:8px;appearance:none;border:0;border-radius:8px;overflow:hidden;background:#e8eef3;color:var(--accent)}
+progress::-webkit-progress-bar{background:#e8eef3}
+progress::-webkit-progress-value{background:var(--accent);border-radius:8px}
+progress::-moz-progress-bar{background:var(--accent)}
+.counts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #e5ebf0;margin-top:11px;padding-top:10px}
+.counts small{display:block;font-size:.8rem}
+.counts b{font-size:1.12rem}
+.card p{font-size:.84rem;color:var(--muted);margin-top:8px}
+.sheet{overflow:auto}
+.table{overflow:auto}
+table{border-spacing:0;border-collapse:separate;text-align:right;width:100%;font-size:.9rem;white-space:nowrap}
+th,td{padding:10px 14px;border-bottom:1px solid #e3eaf0;vertical-align:middle}
+th{font-weight:600;background:#ebf1f5;color:#43596a}
+tbody tr:hover{background:#f3fbfa}
+th:first-child,td:first-child{text-align:left;font-weight:600}
+tr:last-child td{border-bottom:0}
+.note{margin:9px 1px}
+details{margin-top:9px;overflow:hidden}
+summary{cursor:pointer;padding:13px 17px;font-weight:600;background:#fff;color:var(--navy)}
+summary::marker{color:var(--teal)}
+summary:hover{background:#eff7f8}
+details .note{padding:0 16px 7px}
+details .table{max-height:495px}
+details th{position:sticky;top:0}
+.tax table{white-space:normal;min-width:960px;text-align:left;font-size:.87rem}
+.tax td{vertical-align:top;min-width:140px}
+.tax td:first-child{width:15%}
+.tax td:nth-child(2){width:14%}
+.tax td:nth-child(3),.tax td:nth-child(4){width:24%}
+.tax td small{display:block;font-size:.81rem}
+.tax td:nth-child(3){background:#f0f7fa}
+footer{border-top:1px solid var(--line);margin-top:33px;padding-top:15px;font-size:.86rem;color:var(--muted)}
+@media(max-width:990px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{width:94%}}
+@media(max-width:650px){
+  :root{font-size:14px}.grid{grid-template-columns:1fr}
+  header{padding:20px 0}header .summary{gap:22px}header .summary b{font-size:1.45rem}
+  .flex,.title{gap:9px}.banner{padding:12px}.wrap{width:92%}
+  th,td{padding:9px 11px}nav .wrap{gap:22px}.card h3{font-size:1.1rem}
+}
+@media print{
+  :root{font-size:10px;background:white}header{color:#152e45;background:white;padding:8px 0}
+  header p,header .eyebrow,header .summary span,h1 span{color:#344b60}
+  nav{display:none}section{margin:16px 0}.card,tr{break-inside:avoid}
+  .wrap{width:100%}.sheet,.table,details .table{overflow:visible;max-height:none}
+  table,.tax table{white-space:normal;min-width:0}.tax td{min-width:0}th,td{padding:4px}
+}
+
+.watch{margin:0 0 16px;padding:16px 18px}
+.watch h2{font-size:1.04rem}.watch h2 span{color:var(--teal)}
+.watch .table{border-radius:6px;margin-top:12px}
+.watch .note{margin:9px 0 0}.watch small{display:block}
+.bar{grid-template-columns:105px 1fr;gap:8px;margin:6px 0}
+.bar b{text-align:left;color:var(--accent);font-size:.98rem}
+#sizes h2{color:var(--teal)}
+</style></head><body>
+<header><div class="wrap flex"><div><div class="eyebrow">TRACK 2　/　D21　·　前瞻复盘　/　GET-ONLY</div>
+<h1>SPCX <span>＋</span> SKHY</h1><p>六本独立模拟现金账　·　四组被动基准　·　USD</p></div>
+<div class="summary"><div><span>输入来源</span><b>前瞻记录</b></div><div><span>达到笔数要求</span><b>0 / 12</b></div><div><span>解锁账本</span><b>0 / 6</b></div></div></div></header><nav><div class="wrap"><a href="#watch">运行快照</a><a href="#books">六账进度</a><a href="#sizes">整股偏差</a><a href="#quality">执行与减险</a><a href="#bench">被动基准</a><a href="#tax">费税双列</a><a href="#metrics">评价门禁</a><a href="#journal">逐笔明细</a></div></nav>
+<main class="wrap"><section id="watch" class="sheet watch"><div class="flex"><h2>运行快照　<span>收盘周期已完成</span></h2><small>共同起点 2026-12-14　·　最后记录 2026-12-14 23:22:41 ET</small></div><div class="table"><table><thead><tr><th scope="col">标的</th><th scope="col">新增仓位</th><th scope="col">C 组快照</th><th scope="col" title="PENDING_AUCTION_CONFIRMATION">竞价冻结笔数</th><th scope="col" title="GAP_UNOBSERVED">最近缺口 ET</th></tr></thead><tbody><tr><td>SPCX</td><td>逐账风控</td><td>C_INPUT_UNVERIFIED</td><td>6</td><td>—</td></tr><tr><td>SKHY</td><td>逐账风控</td><td>C_INPUT_UNVERIFIED</td><td>6</td><td>—</td></tr></tbody></table></div><p class="note">C 组快照未核时暂停新增，保留持仓保护。竞价冻结含被动基准，待官方 Q 确认后结算。行情缺口不补成交。</p></section>
+<div class="banner"><b>跨组比较及排名锁定</b><p>每个账本使用自己的前瞻样本。每本账的两只股票各需 20 笔有效前瞻闭环。全部六账解锁且观察日期一致后，才能同窗比较。</p></div>
+<section id="books"><div class="title"><h2><em>01</em>六账进度</h2><p>每条进度线只计该账该票从空仓到再次清仓的有效闭环</p></div>
+<div class="grid">
+<article class="card a"><div class="flex top"><h3>A · 趋势回调　100K</h3><span class="flag">链路正常</span></div><div class="bar"><b>SPCX 0/20</b><progress aria-label="SPCX 有效前瞻闭环" max="20" value="0"></progress></div><div class="bar"><b>SKHY 0/20</b><progress aria-label="SKHY 有效前瞻闭环" max="20" value="0"></progress></div><div class="counts"><div><small>买卖意向</small><b>0</b></div><div><small>成交记录</small><b>0</b></div><div><small>到价未成</small><b>0</b></div><div><small>行情缺口</small><b>0</b></div></div><p>常规盘 0 · 扩展盘 0　|　收集中</p></article>
+<article class="card b"><div class="flex top"><h3>B · 分批波段　100K</h3><span class="flag">链路正常</span></div><div class="bar"><b>SPCX 0/20</b><progress aria-label="SPCX 有效前瞻闭环" max="20" value="0"></progress></div><div class="bar"><b>SKHY 0/20</b><progress aria-label="SKHY 有效前瞻闭环" max="20" value="0"></progress></div><div class="counts"><div><small>买卖意向</small><b>0</b></div><div><small>成交记录</small><b>0</b></div><div><small>到价未成</small><b>0</b></div><div><small>行情缺口</small><b>0</b></div></div><p>常规盘 0 · 扩展盘 0　|　收集中</p></article>
+<article class="card c"><div class="flex top"><h3>C · V2 对照　100K</h3><span class="flag">链路正常</span></div><div class="bar"><b>SPCX 0/20</b><progress aria-label="SPCX 有效前瞻闭环" max="20" value="0"></progress></div><div class="bar"><b>SKHY 0/20</b><progress aria-label="SKHY 有效前瞻闭环" max="20" value="0"></progress></div><div class="counts"><div><small>买卖意向</small><b>0</b></div><div><small>成交记录</small><b>0</b></div><div><small>到价未成</small><b>0</b></div><div><small>行情缺口</small><b>0</b></div></div><p>常规盘 0 · 扩展盘 0　|　收集中</p></article>
+<article class="card a"><div class="flex top"><h3>A · 趋势回调　10K</h3><span class="flag">链路正常</span></div><div class="bar"><b>SPCX 0/20</b><progress aria-label="SPCX 有效前瞻闭环" max="20" value="0"></progress></div><div class="bar"><b>SKHY 0/20</b><progress aria-label="SKHY 有效前瞻闭环" max="20" value="0"></progress></div><div class="counts"><div><small>买卖意向</small><b>0</b></div><div><small>成交记录</small><b>0</b></div><div><small>到价未成</small><b>0</b></div><div><small>行情缺口</small><b>0</b></div></div><p>常规盘 0 · 扩展盘 0　|　收集中</p></article>
+<article class="card b"><div class="flex top"><h3>B · 分批波段　10K</h3><span class="flag">链路正常</span></div><div class="bar"><b>SPCX 0/20</b><progress aria-label="SPCX 有效前瞻闭环" max="20" value="0"></progress></div><div class="bar"><b>SKHY 0/20</b><progress aria-label="SKHY 有效前瞻闭环" max="20" value="0"></progress></div><div class="counts"><div><small>买卖意向</small><b>0</b></div><div><small>成交记录</small><b>0</b></div><div><small>到价未成</small><b>0</b></div><div><small>行情缺口</small><b>0</b></div></div><p>常规盘 0 · 扩展盘 0　|　收集中</p></article>
+<article class="card c"><div class="flex top"><h3>C · V2 对照　10K</h3><span class="flag">链路正常</span></div><div class="bar"><b>SPCX 0/20</b><progress aria-label="SPCX 有效前瞻闭环" max="20" value="0"></progress></div><div class="bar"><b>SKHY 0/20</b><progress aria-label="SKHY 有效前瞻闭环" max="20" value="0"></progress></div><div class="counts"><div><small>买卖意向</small><b>0</b></div><div><small>成交记录</small><b>0</b></div><div><small>到价未成</small><b>0</b></div><div><small>行情缺口</small><b>0</b></div></div><p>常规盘 0 · 扩展盘 0　|　收集中</p></article>
+</div>
+<p class="note">100K 与 10K 分别从 100,000 和 10,000 美元起步。分批成交、单次减仓及历史诊断不单独计笔。</p></section>
+<section id="sizes"><div class="title"><h2><em>02</em>100K vs 10K 整股偏差</h2><p>截断额按美元累计 · 差值为 10K 减 100K</p></div>
+<div class="sheet">
+<div class="table"><table><thead><tr><th scope="col">组</th><th scope="col">100K 截断额</th><th scope="col">10K 截断额</th><th scope="col">100K 截断率</th><th scope="col">10K 截断率</th><th scope="col">100K 零股</th><th scope="col">10K 零股</th><th scope="col">敞口差 pp</th></tr></thead><tbody><tr><td>A</td><td>0.00</td><td>0.00</td><td>—</td><td>—</td><td>0</td><td>0</td><td>+0.000</td></tr><tr><td>B</td><td>0.00</td><td>0.00</td><td>—</td><td>—</td><td>0</td><td>0</td><td>+0.000</td></tr><tr><td>C</td><td>0.00</td><td>0.00</td><td>—</td><td>—</td><td>0</td><td>0</td><td>+0.000</td></tr></tbody></table></div>
+</div>
+<p class="note">截断率为累计舍弃金额占累计分配预算的比重。敞口差按最后一个同日的仓位比例计，pp 表示百分点。</p></section>
+<section id="quality"><div class="title"><h2><em>03</em>执行与减险</h2><p>按成交事件统计时段 · 超界减仓与策略退出分开归因</p></div>
+<div class="sheet">
+<div class="table"><table><thead><tr><th scope="col">账本</th><th scope="col">标的</th><th scope="col">常规盘</th><th scope="col">扩展盘</th><th scope="col">缺口</th><th scope="col">超界告警</th><th scope="col">减仓次数</th><th scope="col">减仓股数</th><th scope="col">未成 / 缺口原因</th></tr></thead><tbody><tr><td>A_100K</td><td>SPCX</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>—</td></tr><tr><td>A_100K</td><td>SKHY</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>—</td></tr><tr><td>B_100K</td><td>SPCX</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>—</td></tr><tr><td>B_100K</td><td>SKHY</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>—</td></tr><tr><td>C_100K</td><td>SPCX</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>PLAN_OR_REVIEW × 1</td></tr><tr><td>C_100K</td><td>SKHY</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>PLAN_OR_REVIEW × 1</td></tr><tr><td>A_10K</td><td>SPCX</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>—</td></tr><tr><td>A_10K</td><td>SKHY</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>—</td></tr><tr><td>B_10K</td><td>SPCX</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>—</td></tr><tr><td>B_10K</td><td>SKHY</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>—</td></tr><tr><td>C_10K</td><td>SPCX</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>PLAN_OR_REVIEW × 1</td></tr><tr><td>C_10K</td><td>SKHY</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>PLAN_OR_REVIEW × 1</td></tr></tbody></table></div>
+</div></section>
+<section id="bench"><div class="title"><h2><em>04</em>被动基准</h2><p>目标顺序为 SPCX / SKHY / 现金（%） · 偏差为实际减目标</p></div>
+<div class="sheet">
+<div class="table"><table><thead><tr><th scope="col">基准</th><th scope="col">初始目标</th><th scope="col">SPCX</th><th scope="col">SKHY</th><th scope="col">总敞口</th><th scope="col">现金</th><th scope="col">敞口偏差 pp</th><th scope="col">现金偏差 pp</th></tr></thead><tbody><tr><td>BH_SPCX_100_100K</td><td>100 / 0 / 0</td><td>0.00%</td><td>0.00%</td><td>0.00%</td><td>100.00%</td><td>-100.000</td><td>+100.000</td></tr><tr><td>BH_SPCX_100_10K</td><td>100 / 0 / 0</td><td>0.00%</td><td>0.00%</td><td>0.00%</td><td>100.00%</td><td>-100.000</td><td>+100.000</td></tr><tr><td>BH_SKHY_100_100K</td><td>0 / 100 / 0</td><td>0.00%</td><td>0.00%</td><td>0.00%</td><td>100.00%</td><td>-100.000</td><td>+100.000</td></tr><tr><td>BH_SKHY_100_10K</td><td>0 / 100 / 0</td><td>0.00%</td><td>0.00%</td><td>0.00%</td><td>100.00%</td><td>-100.000</td><td>+100.000</td></tr><tr><td>BH_25_25_50_100K</td><td>25 / 25 / 50</td><td>0.00%</td><td>0.00%</td><td>0.00%</td><td>100.00%</td><td>-50.000</td><td>+50.000</td></tr><tr><td>BH_25_25_50_10K</td><td>25 / 25 / 50</td><td>0.00%</td><td>0.00%</td><td>0.00%</td><td>100.00%</td><td>-50.000</td><td>+50.000</td></tr><tr><td>BH_30_30_40_100K</td><td>30 / 30 / 40</td><td>0.00%</td><td>0.00%</td><td>0.00%</td><td>100.00%</td><td>-60.000</td><td>+60.000</td></tr><tr><td>BH_30_30_40_10K</td><td>30 / 30 / 40</td><td>0.00%</td><td>0.00%</td><td>0.00%</td><td>100.00%</td><td>-60.000</td><td>+60.000</td></tr></tbody></table></div>
+</div>
+<p class="note">最后一次日终记录按各账净值换算。整股余款、费用和价格漂移会改变权重，不按目标权重虚构再平衡。</p></section>
+<section id="tax"><div class="title"><h2><em>05</em>费税双列</h2><p>保守计提与公开费率、实际事件分开列示</p></div>
+<div class="sheet tax"><div class="table"><table><thead><tr><th>项目</th><th>适用日期</th><th>保守计提</th><th>公开口径 / 实际凭证</th><th>依据</th></tr></thead><tbody><tr><td>买卖佣金</td><td>2026-01-01<br>至 2027-12-31</td><td>$0.00</td><td>$0.00（模拟假设）</td><td>D19-1 免佣假设<small>公告日 签发令未列</small></td></tr><tr><td>SEC 第 31 条</td><td>2026-01-01<br>至 2026-04-03</td><td>卖出额每百万美元 $0.00</td><td>卖出额每百万美元 $0.00</td><td>SEC FY2025 Section 31 归零与 D19-1 续用规则<small>公告日 签发令未列</small></td></tr><tr><td>SEC 第 31 条</td><td>2026-04-04<br>至 2027-12-31</td><td>卖出额每百万美元 $20.60</td><td>卖出额每百万美元 $20.60</td><td>SEC FY2026 Section 31 官方费率公告<small>公告日 2026-02-27</small></td></tr><tr><td>FINRA TAF</td><td>2026-01-01<br>至 2026-09-30</td><td>卖出每股 $0.000195，$0.01 至 $9.79 / 单</td><td>卖出每股 $0.000195，$0.01 至 $9.79 / 单</td><td>FINRA Trading Activity Fee，股票费表及 2026 年第四季度临时免收裁定<small>公告日 签发令未列</small></td></tr><tr><td>FINRA TAF</td><td>2026-10-01<br>至 2026-12-31</td><td>卖出每股 $0.000195，$0.01 至 $9.79 / 单</td><td>临时免收 $0.00</td><td>FINRA Trading Activity Fee，股票费表及 2026 年第四季度临时免收裁定<small>公告日 签发令未列</small></td></tr><tr><td>FINRA TAF</td><td>2027-01-01<br>至 2027-12-31</td><td>卖出每股 $0.000195，$0.01 至 $9.79 / 单</td><td>卖出每股 $0.000195，$0.01 至 $9.79 / 单</td><td>FINRA Trading Activity Fee，股票费表及 2026 年第四季度临时免收裁定<small>公告日 签发令未列</small></td></tr><tr><td>SKHY 存托比例</td><td>2026-07-10<br>至 2027-12-31</td><td>1 份对应 0.1 股普通股</td><td>1 份对应 0.1 股普通股</td><td>NASDAQ Trader · SK hynix ADS 过渡至常规交易，Citibank, N.A. 存托<small>公告日 签发令未列</small></td></tr><tr><td>SKHY 股息预扣</td><td>2026-07-10<br>至 2027-12-31</td><td>毛额计提 22%</td><td>仅认已核净额，缺证据留空，不二扣</td><td>韩国非居民股息预扣法定口径，D19-1 保守情景<small>公告日 签发令未列</small></td></tr><tr><td>SKHY 存托服务费</td><td>2026-07-10<br>至 2027-12-31</td><td>按传入的每份预提额，$0.02 仅作情景</td><td>按登记事件扣，未知留空</td><td>Citibank, N.A. 存托服务费登记公告，按事件核对<small>公告日 签发令未列</small></td></tr><tr><td>SKHY 代码变更</td><td>2026-07-13<br>至 2026-07-13</td><td>SKHYV 转 SKHY，股数不变</td><td>SKHYV 转 SKHY，股数不变</td><td>NASDAQ Trader · SK hynix ADS 预发行转常规交易公告<small>公告日 签发令未列</small></td></tr><tr><td>SKHY 现金除息</td><td>2026-08-31<br>至 2026-08-31</td><td>每份毛额 $0.027566，按 22% 预提税</td><td>2026-10-07 支付，到账另证</td><td>Citibank, N.A. · SK hynix ADS 2026-08-31 现金分红公告<small>公告日 签发令未列</small></td></tr></tbody></table></div></div><p class="note">版本 <code>US_EQ_ZERO_COMM_SEC31_FINRA_TAF_SKHY_ADR_2026_2027_V1</code> 。公开费率不代表个人税率或券商实际扣款。未核实的到账金额保留为空。</p>
+</section>
+<section id="metrics"><div class="title"><h2><em>06</em>评价门禁</h2><p>同账双票独立达标 · 未达标不展示绩效</p></div>
+<div class="banner"><b>绩效与排名已封存</b><p><code>PROSPECTIVE_COLLECTING</code>　当日风险锁与样本门禁分别生效，手动解除停买不会增加有效笔数。</p></div>
+</section>
+<section id="journal"><div class="title"><h2><em>07</em>逐笔明细</h2><p>按账本展开 · 时间为美东 · 金额为美元</p></div>
+<p class="note">只显示事件类型、方向、股数、时段、归因及费用。未提供的字段留作横线。</p>
+<details><summary>A_100K　·　2 条事件</summary><div class="table"><table><thead><tr><th scope="col">序号</th><th scope="col">时间 ET</th><th scope="col">标的</th><th scope="col">时段</th><th scope="col">事件</th><th scope="col">方向</th><th scope="col">股数</th><th scope="col">归因</th><th scope="col">保守费用</th><th scope="col">公开 / 实际费用</th></tr></thead><tbody><tr><td>1</td><td>2026-12-14 23:22:41.771734</td><td>SPCX</td><td>—</td><td>SIGNAL</td><td>—</td><td>—</td><td>FLAT</td><td>—</td><td>—</td></tr><tr><td>2</td><td>2026-12-14 23:22:41.771734</td><td>SKHY</td><td>—</td><td>SIGNAL</td><td>—</td><td>—</td><td>FLAT</td><td>—</td><td>—</td></tr></tbody></table></div></details>
+<details><summary>B_100K　·　2 条事件</summary><div class="table"><table><thead><tr><th scope="col">序号</th><th scope="col">时间 ET</th><th scope="col">标的</th><th scope="col">时段</th><th scope="col">事件</th><th scope="col">方向</th><th scope="col">股数</th><th scope="col">归因</th><th scope="col">保守费用</th><th scope="col">公开 / 实际费用</th></tr></thead><tbody><tr><td>1</td><td>2026-12-14 23:22:41.771734</td><td>SPCX</td><td>—</td><td>SIGNAL</td><td>—</td><td>—</td><td>NO_TREND</td><td>—</td><td>—</td></tr><tr><td>2</td><td>2026-12-14 23:22:41.771734</td><td>SKHY</td><td>—</td><td>SIGNAL</td><td>—</td><td>—</td><td>NO_TREND</td><td>—</td><td>—</td></tr></tbody></table></div></details>
+<details><summary>C_100K　·　2 条事件</summary><div class="table"><table><thead><tr><th scope="col">序号</th><th scope="col">时间 ET</th><th scope="col">标的</th><th scope="col">时段</th><th scope="col">事件</th><th scope="col">方向</th><th scope="col">股数</th><th scope="col">归因</th><th scope="col">保守费用</th><th scope="col">公开 / 实际费用</th></tr></thead><tbody><tr><td>1</td><td>2026-12-14 23:22:41.771734</td><td>SPCX</td><td>—</td><td>计划不可核验</td><td>—</td><td>—</td><td>PLAN_OR_REVIEW</td><td>—</td><td>—</td></tr><tr><td>2</td><td>2026-12-14 23:22:41.771734</td><td>SKHY</td><td>—</td><td>计划不可核验</td><td>—</td><td>—</td><td>PLAN_OR_REVIEW</td><td>—</td><td>—</td></tr></tbody></table></div></details>
+<details><summary>A_10K　·　2 条事件</summary><div class="table"><table><thead><tr><th scope="col">序号</th><th scope="col">时间 ET</th><th scope="col">标的</th><th scope="col">时段</th><th scope="col">事件</th><th scope="col">方向</th><th scope="col">股数</th><th scope="col">归因</th><th scope="col">保守费用</th><th scope="col">公开 / 实际费用</th></tr></thead><tbody><tr><td>1</td><td>2026-12-14 23:22:41.771734</td><td>SPCX</td><td>—</td><td>SIGNAL</td><td>—</td><td>—</td><td>FLAT</td><td>—</td><td>—</td></tr><tr><td>2</td><td>2026-12-14 23:22:41.771734</td><td>SKHY</td><td>—</td><td>SIGNAL</td><td>—</td><td>—</td><td>FLAT</td><td>—</td><td>—</td></tr></tbody></table></div></details>
+<details><summary>B_10K　·　2 条事件</summary><div class="table"><table><thead><tr><th scope="col">序号</th><th scope="col">时间 ET</th><th scope="col">标的</th><th scope="col">时段</th><th scope="col">事件</th><th scope="col">方向</th><th scope="col">股数</th><th scope="col">归因</th><th scope="col">保守费用</th><th scope="col">公开 / 实际费用</th></tr></thead><tbody><tr><td>1</td><td>2026-12-14 23:22:41.771734</td><td>SPCX</td><td>—</td><td>SIGNAL</td><td>—</td><td>—</td><td>NO_TREND</td><td>—</td><td>—</td></tr><tr><td>2</td><td>2026-12-14 23:22:41.771734</td><td>SKHY</td><td>—</td><td>SIGNAL</td><td>—</td><td>—</td><td>NO_TREND</td><td>—</td><td>—</td></tr></tbody></table></div></details>
+<details><summary>C_10K　·　2 条事件</summary><div class="table"><table><thead><tr><th scope="col">序号</th><th scope="col">时间 ET</th><th scope="col">标的</th><th scope="col">时段</th><th scope="col">事件</th><th scope="col">方向</th><th scope="col">股数</th><th scope="col">归因</th><th scope="col">保守费用</th><th scope="col">公开 / 实际费用</th></tr></thead><tbody><tr><td>1</td><td>2026-12-14 23:22:41.771734</td><td>SPCX</td><td>—</td><td>计划不可核验</td><td>—</td><td>—</td><td>PLAN_OR_REVIEW</td><td>—</td><td>—</td></tr><tr><td>2</td><td>2026-12-14 23:22:41.771734</td><td>SKHY</td><td>—</td><td>计划不可核验</td><td>—</td><td>—</td><td>PLAN_OR_REVIEW</td><td>—</td><td>—</td></tr></tbody></table></div></details>
+<details><summary>BH_SPCX_100_100K　·　3 条事件</summary><div class="table"><table><thead><tr><th scope="col">序号</th><th scope="col">时间 ET</th><th scope="col">标的</th><th scope="col">时段</th><th scope="col">事件</th><th scope="col">方向</th><th scope="col">股数</th><th scope="col">归因</th><th scope="col">保守费用</th><th scope="col">公开 / 实际费用</th></tr></thead><tbody><tr><td>1</td><td>2026-12-14 23:22:41.771734</td><td>SPCX</td><td>—</td><td>整股分配</td><td>—</td><td>670</td><td>BUY_AND_HOLD</td><td>—</td><td>—</td></tr><tr><td>2</td><td>2026-12-14 23:22:41.771734</td><td>SPCX</td><td>—</td><td>意向</td><td>买</td><td>670</td><td>BUY_AND_HOLD</td><td>—</td><td>—</td></tr><tr><td>3</td><td>2026-12-14 23:22:41.771734</td><td>SPCX</td><td>—</td><td>等待竞价确认</td><td>—</td><td>670</td><td>BUY_AND_HOLD</td><td>—</td><td>—</td></tr></tbody></table></div></details>
+<details><summary>BH_SPCX_100_10K　·　3 条事件</summary><div class="table"><table><thead><tr><th scope="col">序号</th><th scope="col">时间 ET</th><th scope="col">标的</th><th scope="col">时段</th><th scope="col">事件</th><th scope="col">方向</th><th scope="col">股数</th><th scope="col">归因</th><th scope="col">保守费用</th><th scope="col">公开 / 实际费用</th></tr></thead><tbody><tr><td>1</td><td>2026-12-14 23:22:41.771734</td><td>SPCX</td><td>—</td><td>整股分配</td><td>—</td><td>67</td><td>BUY_AND_HOLD</td><td>—</td><td>—</td></tr><tr><td>2</td><td>2026-12-14 23:22:41.771734</td><td>SPCX</td><td>—</td><td>意向</td><td>买</td><td>67</td><td>BUY_AND_HOLD</td><td>—</td><td>—</td></tr><tr><td>3</td><td>2026-12-14 23:22:41.771734</td><td>SPCX</td><td>—</td><td>等待竞价确认</td><td>—</td><td>67</td><td>BUY_AND_HOLD</td><td>—</td><td>—</td></tr></tbody></table></div></details>
+<details><summary>BH_SKHY_100_100K　·　3 条事件</summary><div class="table"><table><thead><tr><th scope="col">序号</th><th scope="col">时间 ET</th><th scope="col">标的</th><th scope="col">时段</th><th scope="col">事件</th><th scope="col">方向</th><th scope="col">股数</th><th scope="col">归因</th><th scope="col">保守费用</th><th scope="col">公开 / 实际费用</th></tr></thead><tbody><tr><td>1</td><td>2026-12-14 23:22:41.771734</td><td>SKHY</td><td>—</td><td>整股分配</td><td>—</td><td>793</td><td>BUY_AND_HOLD</td><td>—</td><td>—</td></tr><tr><td>2</td><td>2026-12-14 23:22:41.771734</td><td>SKHY</td><td>—</td><td>意向</td><td>买</td><td>793</td><td>BUY_AND_HOLD</td><td>—</td><td>—</td></tr><tr><td>3</td><td>2026-12-14 23:22:41.771734</td><td>SKHY</td><td>—</td><td>等待竞价确认</td><td>—</td><td>793</td><td>BUY_AND_HOLD</td><td>—</td><td>—</td></tr></tbody></table></div></details>
+<details><summary>BH_SKHY_100_10K　·　3 条事件</summary><div class="table"><table><thead><tr><th scope="col">序号</th><th scope="col">时间 ET</th><th scope="col">标的</th><th scope="col">时段</th><th scope="col">事件</th><th scope="col">方向</th><th scope="col">股数</th><th scope="col">归因</th><th scope="col">保守费用</th><th scope="col">公开 / 实际费用</th></tr></thead><tbody><tr><td>1</td><td>2026-12-14 23:22:41.771734</td><td>SKHY</td><td>—</td><td>整股分配</td><td>—</td><td>79</td><td>BUY_AND_HOLD</td><td>—</td><td>—</td></tr><tr><td>2</td><td>2026-12-14 23:22:41.771734</td><td>SKHY</td><td>—</td><td>意向</td><td>买</td><td>79</td><td>BUY_AND_HOLD</td><td>—</td><td>—</td></tr><tr><td>3</td><td>2026-12-14 23:22:41.771734</td><td>SKHY</td><td>—</td><td>等待竞价确认</td><td>—</td><td>79</td><td>BUY_AND_HOLD</td><td>—</td><td>—</td></tr></tbody></table></div></details>
+<details><summary>BH_25_25_50_100K　·　6 条事件</summary><div class="table"><table><thead><tr><th scope="col">序号</th><th scope="col">时间 ET</th><th scope="col">标的</th><th scope="col">时段</th><th scope="col">事件</th><th scope="col">方向</th><th scope="col">股数</th><th scope="col">归因</th><th scope="col">保守费用</th><th scope="col">公开 / 实际费用</th></tr></thead><tbody><tr><td>1</td><td>2026-12-14 23:22:41.771734</td><td>SPCX</td><td>—</td><td>整股分配</td><td>—</td><td>170</td><td>BUY_AND_HOLD</td><td>—</td><td>—</td></tr><tr><td>2</td><td>2026-12-14 23:22:41.771734</td><td>SPCX</td><td>—</td><td>意向</td><td>买</td><td>170</td><td>BUY_AND_HOLD</td><td>—</td><td>—</td></tr><tr><td>3</td><td>2026-12-14 23:22:41.771734</td><td>SPCX</td><td>—</td><td>等待竞价确认</td><td>—</td><td>170</td><td>BUY_AND_HOLD</td><td>—</td><td>—</td></tr><tr><td>4</td><td>2026-12-14 23:22:41.771734</td><td>SKHY</td><td>—</td><td>整股分配</td><td>—</td><td>201</td><td>BUY_AND_HOLD</td><td>—</td><td>—</td></tr><tr><td>5</td><td>2026-12-14 23:22:41.771734</td><td>SKHY</td><td>—</td><td>意向</td><td>买</td><td>201</td><td>BUY_AND_HOLD</td><td>—</td><td>—</td></tr><tr><td>6</td><td>2026-12-14 23:22:41.771734</td><td>SKHY</td><td>—</td><td>等待竞价确认</td><td>—</td><td>201</td><td>BUY_AND_HOLD</td><td>—</td><td>—</td></tr></tbody></table></div></details>
+<details><summary>BH_25_25_50_10K　·　6 条事件</summary><div class="table"><table><thead><tr><th scope="col">序号</th><th scope="col">时间 ET</th><th scope="col">标的</th><th scope="col">时段</th><th scope="col">事件</th><th scope="col">方向</th><th scope="col">股数</th><th scope="col">归因</th><th scope="col">保守费用</th><th scope="col">公开 / 实际费用</th></tr></thead><tbody><tr><td>1</td><td>2026-12-14 23:22:41.771734</td><td>SPCX</td><td>—</td><td>整股分配</td><td>—</td><td>17</td><td>BUY_AND_HOLD</td><td>—</td><td>—</td></tr><tr><td>2</td><td>2026-12-14 23:22:41.771734</td><td>SPCX</td><td>—</td><td>意向</td><td>买</td><td>17</td><td>BUY_AND_HOLD</td><td>—</td><td>—</td></tr><tr><td>3</td><td>2026-12-14 23:22:41.771734</td><td>SPCX</td><td>—</td><td>等待竞价确认</td><td>—</td><td>17</td><td>BUY_AND_HOLD</td><td>—</td><td>—</td></tr><tr><td>4</td><td>2026-12-14 23:22:41.771734</td><td>SKHY</td><td>—</td><td>整股分配</td><td>—</td><td>20</td><td>BUY_AND_HOLD</td><td>—</td><td>—</td></tr><tr><td>5</td><td>2026-12-14 23:22:41.771734</td><td>SKHY</td><td>—</td><td>意向</td><td>买</td><td>20</td><td>BUY_AND_HOLD</td><td>—</td><td>—</td></tr><tr><td>6</td><td>2026-12-14 23:22:41.771734</td><td>SKHY</td><td>—</td><td>等待竞价确认</td><td>—</td><td>20</td><td>BUY_AND_HOLD</td><td>—</td><td>—</td></tr></tbody></table></div></details>
+<details><summary>BH_30_30_40_100K　·　6 条事件</summary><div class="table"><table><thead><tr><th scope="col">序号</th><th scope="col">时间 ET</th><th scope="col">标的</th><th scope="col">时段</th><th scope="col">事件</th><th scope="col">方向</th><th scope="col">股数</th><th scope="col">归因</th><th scope="col">保守费用</th><th scope="col">公开 / 实际费用</th></tr></thead><tbody><tr><td>1</td><td>2026-12-14 23:22:41.771734</td><td>SPCX</td><td>—</td><td>整股分配</td><td>—</td><td>204</td><td>BUY_AND_HOLD</td><td>—</td><td>—</td></tr><tr><td>2</td><td>2026-12-14 23:22:41.771734</td><td>SPCX</td><td>—</td><td>意向</td><td>买</td><td>204</td><td>BUY_AND_HOLD</td><td>—</td><td>—</td></tr><tr><td>3</td><td>2026-12-14 23:22:41.771734</td><td>SPCX</td><td>—</td><td>等待竞价确认</td><td>—</td><td>204</td><td>BUY_AND_HOLD</td><td>—</td><td>—</td></tr><tr><td>4</td><td>2026-12-14 23:22:41.771734</td><td>SKHY</td><td>—</td><td>整股分配</td><td>—</td><td>241</td><td>BUY_AND_HOLD</td><td>—</td><td>—</td></tr><tr><td>5</td><td>2026-12-14 23:22:41.771734</td><td>SKHY</td><td>—</td><td>意向</td><td>买</td><td>241</td><td>BUY_AND_HOLD</td><td>—</td><td>—</td></tr><tr><td>6</td><td>2026-12-14 23:22:41.771734</td><td>SKHY</td><td>—</td><td>等待竞价确认</td><td>—</td><td>241</td><td>BUY_AND_HOLD</td><td>—</td><td>—</td></tr></tbody></table></div></details>
+<details><summary>BH_30_30_40_10K　·　6 条事件</summary><div class="table"><table><thead><tr><th scope="col">序号</th><th scope="col">时间 ET</th><th scope="col">标的</th><th scope="col">时段</th><th scope="col">事件</th><th scope="col">方向</th><th scope="col">股数</th><th scope="col">归因</th><th scope="col">保守费用</th><th scope="col">公开 / 实际费用</th></tr></thead><tbody><tr><td>1</td><td>2026-12-14 23:22:41.771734</td><td>SPCX</td><td>—</td><td>整股分配</td><td>—</td><td>20</td><td>BUY_AND_HOLD</td><td>—</td><td>—</td></tr><tr><td>2</td><td>2026-12-14 23:22:41.771734</td><td>SPCX</td><td>—</td><td>意向</td><td>买</td><td>20</td><td>BUY_AND_HOLD</td><td>—</td><td>—</td></tr><tr><td>3</td><td>2026-12-14 23:22:41.771734</td><td>SPCX</td><td>—</td><td>等待竞价确认</td><td>—</td><td>20</td><td>BUY_AND_HOLD</td><td>—</td><td>—</td></tr><tr><td>4</td><td>2026-12-14 23:22:41.771734</td><td>SKHY</td><td>—</td><td>整股分配</td><td>—</td><td>24</td><td>BUY_AND_HOLD</td><td>—</td><td>—</td></tr><tr><td>5</td><td>2026-12-14 23:22:41.771734</td><td>SKHY</td><td>—</td><td>意向</td><td>买</td><td>24</td><td>BUY_AND_HOLD</td><td>—</td><td>—</td></tr><tr><td>6</td><td>2026-12-14 23:22:41.771734</td><td>SKHY</td><td>—</td><td>等待竞价确认</td><td>—</td><td>24</td><td>BUY_AND_HOLD</td><td>—</td><td>—</td></tr></tbody></table></div></details>
+</section><footer class="flex"><span>TRACK 2　/　D21</span><span>静态离线快照 · 无交易或修改入口</span></footer></main></body></html>
